@@ -1,3 +1,5 @@
+> Author: [Rammus Xu](https://github.com/uunchpgney)
+
 ### 開新專案
 介紹目錄結構、Gradle、AndroidManifest、XML
 
@@ -21,7 +23,7 @@ https://kesenhoo.gitbooks.io/android-training-course-in-chinese/content/basics/f
 
 
 ####檢查log
-```
+```java
 //Toast.LENGTH_LONG表示顯示時間較長，Toast.LENGTH_SHORT則表示顯示時間較短
 Toast.makeText(view.getContext(), "這是一個Toast......",Toast.LENGTH_LONG).show();
 ```
