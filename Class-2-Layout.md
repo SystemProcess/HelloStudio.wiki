@@ -1,4 +1,4 @@
-> Author: [George Liao](https://github.com/GeorgeLiao1203)
+> Author: [George Liao](https://github.com/GeorgeLiao1203), [Rammus Xu](https://github.com/uunchpgney)
 
 # UI Design - Linear(Relative/Frame) Layout / AppWidget / ActionBar
 
@@ -78,5 +78,4 @@ main_btn_rl.setOnClickListener(new View.OnClickListener() {
     }
 });
 ```
-
-#### 圖片連結: [png1](), [png2]()
+#### 圖片連結: [PNG1](https://cloud.githubusercontent.com/assets/4367069/10840104/857073e2-7f16-11e5-8ca0-4ce40d852cbb.png), [PNG2](https://cloud.githubusercontent.com/assets/4367069/10840105/859a56d0-7f16-11e5-80be-6409b0b6a651.png)
