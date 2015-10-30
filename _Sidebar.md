@@ -2,10 +2,10 @@
 
 * [Introduction](Home)
 * Class 1
-   * [Setup](Class 1 Setup)
-   * [快速開始](Class 1 Quick Start)
+   * [Setup](Class 1-Setup)
+   * [快速開始](Class 1-Quick Start)
 * Class 2 (UI Design)
-   * [Multiple Screens](class2/multiple_screens.md)
+   * [Multiple Screens](Class 2-Multiple Screens)
    * [Layout](class2/layout.md)
    * [ListView/ScrollView](class2/listview.md)
    * [Dynamic Layout Programming](class2/dynamic_layout_programming.md)
