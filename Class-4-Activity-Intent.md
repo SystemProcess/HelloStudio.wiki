@@ -1,4 +1,4 @@
-> Author: [Eaway Lu](nothing)
+> Author: [Eaway Lu](https://www.google.com.tw/search?q=Eaway+Lu&oq=Eaway+Lu&aqs=chrome..69i57.287j0j7&sourceid=chrome&es_sm=122&ie=UTF-8)
 
 ## Activity & Intent
 
