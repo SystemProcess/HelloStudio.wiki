@@ -1,5 +1,3 @@
-# 快速開始
-
 ### 開新專案
 介紹目錄結構、Gradle、AndroidManifest、XML
 
