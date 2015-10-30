@@ -1,6 +1,6 @@
 # Summary
 
-* [Introduction](HOME)
+* [Introduction](Home)
 * Class 1
    * [Setup](Class 1 Setup)
    * [快速開始](Class 1 Quick Start)
@@ -15,7 +15,7 @@
    * [Activity & Intent](class4/activity_intent.md)
 * Tips
    * [快捷鍵及效果展示](tips/keymap.md)
-   * [Build Apk設定](tips/build_apk_setting.md)
+   * [Build Apk設定](Build APK Setting)
 * Git 設定
    * [更新.gitignore](Update .gitignore)
 * [參考文獻](Reference Materials)
