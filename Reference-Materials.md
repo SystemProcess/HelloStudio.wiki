@@ -1,9 +1,9 @@
 # 參考文獻
 
 ###Android Developer Training
-http://developer.android.com/training/index.html
+[Android 官方開發手冊](http://developer.android.com/training/index.html)
 
-https://kesenhoo.gitbooks.io/android-training-course-in-chinese/content/index.html
+[Android 官方開發手冊 (翻譯版)](https://kesenhoo.gitbooks.io/android-training-course-in-chinese/content/index.html)
 
 [Android 6 Tutorial (中文)](http://www.codedata.com.tw/search.php?kw=Android%206%20Tutorial)
 
