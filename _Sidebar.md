@@ -18,4 +18,4 @@
    * [Build Apk設定](tips/build_apk_setting.md)
 * Git 設定
    * [更新.gitignore](Update .gitignore)
-* [參考文獻](reference_materials.md)
+* [參考文獻](Reference Materials)
