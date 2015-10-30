@@ -62,8 +62,8 @@ startActivityForResult(intent, 567); // 567 為 requestCode(識別碼)
     Intent intentResult = getIntent();
     Bundle bundle = new Bundle();
     bundle.putString("fullname", "Eaway Lu");
-    intent.putExtras(bundle);
-    setResult(RESULT_OK, intent);
+    intentResult .putExtras(bundle);
+    setResult(RESULT_OK, intentResult );
     finish();
 
 ```
