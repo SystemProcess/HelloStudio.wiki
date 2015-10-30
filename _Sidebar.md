@@ -18,4 +18,5 @@
    * [Build Apk設定](Build APK Setting)
 * Git 設定
    * [更新.gitignore](Update .gitignore)
+   * [Github 交作業](Git Handing Homework)
 * [參考文獻](Reference Materials)
