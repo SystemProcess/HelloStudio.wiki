@@ -1,45 +1,82 @@
 > Author: [George Liao](https://github.com/GeorgeLiao1203)
 
-# Multiple Screen
+# UI Design - Linear(Relative/Frame) Layout / AppWidget / ActionBar
 
-### Density-independent pixel (dp)
+### LinearLayout
 
-px = dp * (dpi / 160)
+A Layout that arranges its children in a single column or a single row.
 
-For example, on a 240 dpi screen, 1 dp equals 1.5 physical pixels.
+http://developer.android.com/reference/android/widget/LinearLayout.html 
+### RelativeLayout
 
-### A set of generalized densities
+A Layout where the positions of the children can be described in relation to each other or to the parent.
 
-ldpi (low) ~120dpi
+http://developer.android.com/reference/android/widget/RelativeLayout.html
 
-mdpi (medium) ~160dpi
+### FrameLayout
 
-tvdpi ~213dpi
+FrameLayout is designed to block out an area on the screen to display a single item.
 
-hdpi (high) ~240dpi
+http://developer.android.com/reference/android/widget/FrameLayout.html 
 
-xhdpi (extra-high) ~320dpi
+### App Widget
+Declare the AppWidgetProvider class in your application's AndroidManifest.xml file. For example
+```xml
+<receiver android:name="com.asus.amax.mylayout.LayoutAppWidget" >
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+    </intent-filter>
 
-xxhdpi (extra-extra-high) ~480dpi
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/layout_app_widget_info" />
+</receiver>
+```
+https://developer.android.com/guide/topics/appwidgets/index.html
 
-xxxhdpi (extra-extra-extra-high) ~640dpi
+### ActionBar
+#### add menu in java code
+```java
+@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+    menu.add(0, 0, 0, "One");
+    menu.add(0, 1, 2, "Two");
+    menu.add(0, 2, 1, "Three");
+    return super.onCreateOptionsMenu(menu);
+}
+```
+### add menu in xml layout
+(menu/main_activity_actions.xml)
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/menu1"
+        android:title="menu1" />
+    <item android:id="@+id/menu2"
+        android:title="menu2" />
+    <item android:id="@+id/menu3"
+        android:title="menu3" />
+</menu>
+```
+```java
+ getMenuInflater().inflate(R.menu.main_activity_actions, menu);
+```
 
-### Devices
 
-|Devices| Chosen screen density (dpi)|Resolution (Display px)| Resolution (dp)|Screen Size|Smallest Width  (dp)|Resource(Density)|
-| --- | --- | --- | --- | --- | --- | --- |
-| A86 | 480 | 1920x1080 | 640x360 | 5" | sw360 |xxhdpi |
-| A500CG | 320 | 1280x720 | 640x360 | 5" | sw360 | xhdpi |
-| TF103C | 160 | 1280x800 | 1280x800 | 10" | sw800 | mdpi |
+http://developer.android.com/guide/topics/ui/actionbar.html
 
-### res (resource)
+### 實作 LinearLayout, RelativeLayout, FrameLayout
 
-res/layout-$(DPI)/my_layout.xml        // layout
+方便操作(新增開啟其他 activity)
+```
+Button main_btn_rl = (Button) findViewById(R.id.main_btn_rl);
+main_btn_rl.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent goOtherActivity = new Intent(v.getContext(), RelativeActivity.class);
+        startActivity(goOtherActivity);
+    }
+});
+```
 
-res/drawable-$(DPI)/graphic.png         // bitmap
-
-res/mipmap-$(DPI)/my_icon.png         // launcher icon
-
-### 實作
-
-請各位從 Android Studio 上藉由 AVD 開啟各 DPI 的畫面(方便下一篇開始實作)
+#### 圖片連結: [png1](android1.png), [png2](android2.png)
