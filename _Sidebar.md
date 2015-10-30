@@ -2,7 +2,7 @@
 
 * [Introduction](HOME)
 * Class 1
-   * [Setup](class1_setup)
+   * [Setup](Class 1 Setup)
    * [快速開始](class1/quick_start.md)
 * Class 2 (UI Design)
    * [Multiple Screens](class2/multiple_screens.md)
