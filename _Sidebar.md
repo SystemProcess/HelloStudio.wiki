@@ -1,6 +1,6 @@
 # Summary
 
-* [Introduction](README.md)
+* [Introduction](HOME)
 * Class 1
    * [Setup](class1/setup.md)
    * [快速開始](class1/quick_start.md)
