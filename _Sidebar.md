@@ -14,7 +14,7 @@
 * Class 4 (Intent)
    * [Activity & Intent](class4/activity_intent.md)
 * Tips
-   * [快捷鍵及效果展示](tips/keymap.md)
+   * [快捷鍵及效果展示](Keymap)
    * [Build Apk設定](Build APK Setting)
 * Git 設定
    * [更新.gitignore](Update .gitignore)
