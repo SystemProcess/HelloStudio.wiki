@@ -79,4 +79,4 @@ main_btn_rl.setOnClickListener(new View.OnClickListener() {
 });
 ```
 
-#### 圖片連結: [png1](android1.png), [png2](android2.png)
+#### 圖片連結: [png1](), [png2]()
