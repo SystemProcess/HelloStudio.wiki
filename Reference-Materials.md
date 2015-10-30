@@ -1,0 +1,15 @@
+# 參考文獻
+
+###Android Developer Training
+http://developer.android.com/training/index.html
+
+https://kesenhoo.gitbooks.io/android-training-course-in-chinese/content/index.html
+
+[Android 6 Tutorial (中文)](http://www.codedata.com.tw/search.php?kw=Android%206%20Tutorial)
+
+[基本的元件及簡單程式碼 (中文)](https://chris930921.gitbooks.io/android-traveling-gitbook/content/)
+
+[很多新手教學的youtuber](https://www.youtube.com/watch?v=ObYbdoVV7Hg)
+
+###Gradle相關
+http://gradle-guide.books.yourtion.com/Chapter03/31.html
