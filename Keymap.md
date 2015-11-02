@@ -21,3 +21,4 @@ Ctrl+B | 尋找layout/method/class/file |
 Keymap | 用法 |
 --- | --- |
 Ctrl + Alt + T | Surround with 可以用if/while/try/for 把某段程式碼包起來 |
+Ctrl + Shift + - | 將所有method收起來
