@@ -14,6 +14,7 @@
    * [Activity & Intent](Class 3 Activity Intent)
 * Class 4 (Intent)
    * [Intent](Class 4 Intent)
+   * [TEST](Class 4 TEST)
 * Tips
    * [快捷鍵及效果展示](Keymap)
    * [Build Apk設定](Build APK Setting)
