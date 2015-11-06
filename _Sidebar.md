@@ -12,7 +12,8 @@
 * Class 3 (Activity)
    * [Activity Life Cycle](Class 3 Activity Life Cycle)
    * [Activity & Intent](Class 3 Activity Intent)
-* Class 4 (...)
+* Class 4 (Intent)
+   * [Intent](Class 4 Intent)
 * Tips
    * [快捷鍵及效果展示](Keymap)
    * [Build Apk設定](Build APK Setting)
