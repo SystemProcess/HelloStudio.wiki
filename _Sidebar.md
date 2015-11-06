@@ -9,10 +9,10 @@
    * [Layout](Class 2 Layout)
    * [ListView/ScrollView](Class 2 Listview)
    * [Dynamic Layout Programming](Class 2 Dynamic Layout Programming)
-* Class 3 (Life Cycle)
+* Class 3 (Activity)
    * [Activity Life Cycle](Class 3 Activity Life Cycle)
-* Class 4 (Intent)
-   * [Activity & Intent](Class 4 Activity Intent)
+   * [Activity & Intent](Class 3 Activity Intent)
+* Class 4 (...)
 * Tips
    * [快捷鍵及效果展示](Keymap)
    * [Build Apk設定](Build APK Setting)
