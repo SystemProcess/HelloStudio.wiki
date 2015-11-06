@@ -39,6 +39,7 @@ startActivity(intent);
 #### 強制顯示應用程式選擇器
 ```java
 Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.asus.com/"));
+// 如果只有一個選擇，則不會跳出Chooser
 Intent chooser = Intent.createChooser(intent, "Please choose an app");
 startActivity(chooser);
 ```
