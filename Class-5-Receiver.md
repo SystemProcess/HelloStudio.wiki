@@ -6,8 +6,8 @@ http://developer.android.com/intl/zh-tw/reference/android/content/BroadcastRecei
 
 下面例子在 Activity 中動態註冊 BroadcastReceiver 來接收音量改變事件 android.media.VOLUME_CHANGED_ACTION
 
-  Activity.onCreate() -> registerReceiver()
-  Activity.onDestory() -> unregisterReceiver()
+    Activity.onCreate() -> registerReceiver()
+    Activity.onDestory() -> unregisterReceiver()
 
 這樣只有在需要 BroadcastReceiver 時才有作用, 能減少系統負擔
 
