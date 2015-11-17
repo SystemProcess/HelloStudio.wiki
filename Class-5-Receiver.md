@@ -4,12 +4,10 @@ http://developer.android.com/intl/zh-tw/reference/android/content/BroadcastRecei
 
 ### Dynamic BroadcastReceiver Registration
 
-下面例子在 Activity 中動態註冊 BroadcastReceiver 來接收音量改變事件 android.media.VOLUME_CHANGED_ACTION
+下面例子在 Activity 中動態註冊 BroadcastReceiver 來接收音量改變事件 android.media.VOLUME_CHANGED_ACTION, 這樣只有在需要 BroadcastReceiver 時才有作用, 可以減少系統負擔
 
     Activity.onCreate() -> registerReceiver()
     Activity.onDestory() -> unregisterReceiver()
-
-這樣只有在需要 BroadcastReceiver 時才有作用, 能減少系統負擔
 
 #### ReceiverActivity.java
 ```java
@@ -53,7 +51,7 @@ public class ReceiverActivity extends AppCompatActivity {
 
 ### AndroidManifest BroadcastReceiver Registration
 
-在 AndroidManifest 中宣告, 即使程式不在執行中也能收到
+在 AndroidManifest 中宣告, 這樣即使程式從未執行過也能收到
 
 #### AndroidManifest.xml
 ```xml
@@ -87,9 +85,10 @@ public class MyReceiver extends BroadcastReceiver {
 }
 ```
 
-#### Receiver ANR
+#### Application Not Responding (ANR)
 
-Activity, Service, Receiver 預設都是使用 main UI thread, 因此 Receiver callback 中長時間運作都會發生ANR
+Activity, Service, Receiver 預設都是使用 main UI thread, 因此在 Receiver callback 中長時間運作都會發生 ANR
+另外請記住, Android 所有的 UI 操作都必須要在 main UI thread 中完成
 
 public abstract void [onReceive](http://developer.android.com/reference/android/content/BroadcastReceiver.html#onReceive(android.content.Context, android.content.Intent))(Context context, Intent intent)
 
