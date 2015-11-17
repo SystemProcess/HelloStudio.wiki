@@ -121,7 +121,9 @@ As of Android 3.1 the Android system excludes all receiver from receiving intent
 
 This is an additional security feature as the user can be sure that only the applications he started will receive broadcast intents.
 
-    Tip This does not mean the user has to start the application again after a reboot. The Android system remembers that the user already started it. Only one start is required without a forced stop by the user.
+    Tip This does not mean the user has to start the application again after a reboot.
+    The Android system remembers that the user already started it.
+    Only one start is required without a forced stop by the user.
 
 
 #### Application Not Responding (ANR)
