@@ -1,4 +1,4 @@
-> Author: [Rammus Xu](https://github.com/uunchpgney)
+> Author: [Rammus Xu](https://github.com/RammusXu)
 
 # 快捷鍵及效果展示
 
