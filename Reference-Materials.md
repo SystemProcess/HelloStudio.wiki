@@ -11,5 +11,7 @@
 
 [很多新手教學的youtuber](https://www.youtube.com/watch?v=ObYbdoVV7Hg)
 
+[TCA&北科大Android課程](https://drive.google.com/folderview?id=0B__k5i_Sh9ClamZEdk9MendOcHc&usp=sharing)
+
 ###Gradle相關
 http://gradle-guide.books.yourtion.com/Chapter03/31.html
