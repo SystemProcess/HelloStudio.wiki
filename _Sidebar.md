@@ -17,6 +17,7 @@
 * Class 6 (Receiver)
    * [BroadcastReceiver](Class 6 BroadcastReceiver)
    * [Sending Broadcast](Class 6 Sending Broadcast)
+   * [LocalBroadcastManager](Class 6 LocalBroadcastManager)
 * Tips
    * [快捷鍵及效果展示](Keymap)
    * [Build Apk設定](Build APK Setting)
