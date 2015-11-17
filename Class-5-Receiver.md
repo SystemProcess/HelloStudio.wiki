@@ -5,6 +5,13 @@ http://developer.android.com/intl/zh-tw/reference/android/content/BroadcastRecei
 ### Dynamic BroadcastReceiver Registration
 
 下面例子在 Activity 中動態註冊 BroadcastReceiver 來接收音量改變事件 android.media.VOLUME_CHANGED_ACTION
+
+Activity.onCreate() -> registerReceiver()
+Activity.onDestory() -> unregisterReceiver()
+
+這樣只有在需要 BroadcastReceiver 時才有作用, 能減少系統負擔
+
+#### ReceiverActivity.java
 ```java
 package com.asus.amax.helloeaway;
 
@@ -45,6 +52,8 @@ public class ReceiverActivity extends AppCompatActivity {
 ```
 
 ### AndroidManifest BroadcastReceiver Registration
+
+在 AndroidManifest 中宣告, 即使程式不在執行中也能收到
 
 #### AndroidManifest.xml
 ```xml
