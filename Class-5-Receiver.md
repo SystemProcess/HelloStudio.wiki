@@ -1,6 +1,40 @@
-## Receiver
+# Receiver
 
 http://developer.android.com/intl/zh-tw/reference/android/content/BroadcastReceiver.html
+http://www.vogella.com/tutorials/AndroidBroadcastReceiver/article.html
+
+A broadcast receiver (short receiver) is an Android component which allows you to register for system or application events. All registered receivers for an event are notified by the Android runtime once this event happens.
+
+For example, applications can register for the ACTION_BOOT_COMPLETED system event which is fired once the Android system has completed the boot process.
+
+### Standard Broadcast Actions
+
+http://developer.android.com/intl/zh-tw/reference/android/content/Intent.html
+
+ACTION_TIME_TICK
+ACTION_TIME_CHANGED
+ACTION_TIMEZONE_CHANGED
+ACTION_BOOT_COMPLETED
+ACTION_PACKAGE_ADDED
+ACTION_PACKAGE_CHANGED
+ACTION_PACKAGE_REMOVED
+ACTION_PACKAGE_RESTARTED
+ACTION_PACKAGE_DATA_CLEARED
+ACTION_UID_REMOVED
+ACTION_BATTERY_CHANGED
+ACTION_POWER_CONNECTED
+ACTION_POWER_DISCONNECTED
+ACTION_SHUTDOWN
+
+## BroadcastReceiver Registration
+
+A receiver can be statically registered via the **AndroidManifest.xml** file.
+
+Alternatively to this static registration, you can also register a receiver dynamically via the **Context.registerReceiver()** method.
+
+### Life cycle of a broadcast receiver
+
+After the **onReceive()** of the receiver class has finished, the Android system is allowed to recycle the receiver.
 
 ### Dynamic BroadcastReceiver Registration
 
@@ -84,6 +118,15 @@ public class MyReceiver extends BroadcastReceiver {
     }
 }
 ```
+
+#### Restrictions for defining broadcast receiver
+
+As of Android 3.1 the Android system excludes all receiver from receiving intents by default if the corresponding application has never been started by the user or if the user explicitly stopped the application via the Android menu (in Manage → Application).
+
+This is an additional security feature as the user can be sure that only the applications he started will receive broadcast intents.
+
+    Tip This does not mean the user has to start the application again after a reboot. The Android system remembers that the user already started it. Only one start is required without a forced stop by the user.
+
 
 #### Application Not Responding (ANR)
 
