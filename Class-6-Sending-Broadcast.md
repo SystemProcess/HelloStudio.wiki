@@ -32,6 +32,12 @@ There are two major classes of broadcasts that can be received:
 **android:priority**
 The value must be an integer, such as "100". Higher numbers have a higher priority. The default value is 0. The value must be greater than -1000 and less than 1000.
 
+1. 该广播的级别有级别之分，级别数值是在 -1000 到 1000 之间 , 值越大 , 优先级越高；
+2. 同级别接收是先后是随机的，再到级别低的收到广播；
+3. 同级别接收是先后是随机的，如果先接收到的把广播截断了，同级别的例外的接收者是无法收到该广播的。（ abortBroadcast() ）
+4. 能截断广播的继续传播，高级别的广播收到该广播后，可以决定把该钟广播是否截断掉。
+5. 实验现象，在这个方法发来的广播中，代码注册方式中，收到广播先后次序为：注明优先级的、代码注册的、没有优先级的；如果都没有优先级，代码注册收到为最先。
+
 ### Normal broadcasts
 
 ```java
