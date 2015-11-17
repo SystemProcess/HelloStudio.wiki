@@ -111,7 +111,7 @@ Helper to register for and send broadcasts of Intents to local objects **within 
 * It is not possible for other applications to send these broadcasts to your app, so you don't need to worry about having security holes they can exploit.
 * It is more efficient than sending a global broadcast through the system.
 
-### Sending Local Broadcast
+### Sending a Local Broadcast
 
 ```java
     Intent intent = new Intent("speedExceeded");
