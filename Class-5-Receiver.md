@@ -28,16 +28,17 @@ http://developer.android.com/intl/zh-tw/reference/android/content/Intent.html
 
 ## BroadcastReceiver Registration
 
-A receiver can be statically registered via the **AndroidManifest.xml** file.
-
-Alternatively to this static registration, you can also register a receiver dynamically via the **Context.registerReceiver()** method.
+You can either dynamically register an instance of this class with Context.registerReceiver() or statically publish an implementation through the <receiver> tag in your AndroidManifest.xml.
 
 ### Dynamic BroadcastReceiver Registration
 
-下面例子在 Activity 中動態註冊 BroadcastReceiver 來接收音量改變事件 android.media.VOLUME_CHANGED_ACTION, 這樣只有在需要 BroadcastReceiver 時才有作用, 可以減少系統負擔
+下面例子在 Activity 中動態註冊 BroadcastReceiver 來接收音量改變事件 android.media.VOLUME_CHANGED_ACTION, 這樣只有在需要 BroadcastReceiver 時才有作用, 可以減少系統 overhead
 
     Activity.onCreate() -> registerReceiver()
     Activity.onDestory() -> unregisterReceiver()
+
+    Activity.onResume() -> registerReceiver()
+    Activity.onPause() -> unregisterReceiver()
 
 #### ReceiverActivity.java
 ```java
