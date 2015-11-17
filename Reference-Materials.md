@@ -9,7 +9,7 @@
 
 [基本的元件及簡單程式碼 (中文)](https://chris930921.gitbooks.io/android-traveling-gitbook/content/)
 
-[很多新手教學的youtuber](https://www.youtube.com/watch?v=ObYbdoVV7Hg)
+[Youtube: Android App Development for Beginners](https://www.youtube.com/playlist?list=PL6gx4Cwl9DGBsvRxJJOzG4r4k_zLKrnxl)
 
 [TCA&北科大Android課程](https://drive.google.com/folderview?id=0B__k5i_Sh9ClamZEdk9MendOcHc&usp=sharing)
 
