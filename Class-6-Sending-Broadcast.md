@@ -44,7 +44,7 @@ public void broadcastIntent(View view)
 
 #### Sending broadcast and receive data back from the broadcast
 
-http://developer.android.com/reference/android/content/Context.html#sendOrderedBroadcast(android.content.Intent, java.lang.String, android.content.BroadcastReceiver, android.os.Handler, int, java.lang.String, android.os.Bundle)
+[sendOrderedBroadcast](http://developer.android.com/intl/zh-tw/reference/android/content/Context.html#sendOrderedBroadcast(android.content.Intent, java.lang.String, android.content.BroadcastReceiver, android.os.Handler, int, java.lang.String, android.os.Bundle))
 
 ```java
 public class DemoOrderedBroadcast extends Activity {
