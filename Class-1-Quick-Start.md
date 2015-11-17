@@ -1,4 +1,4 @@
-> Author: [Rammus Xu](https://github.com/uunchpgney)
+> Author: [Rammus Xu](https://github.com/RammusXu)
 
 ### 開新專案
 介紹目錄結構、Gradle、AndroidManifest、XML
