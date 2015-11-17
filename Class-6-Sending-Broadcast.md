@@ -1,7 +1,40 @@
 ## Sending Broadcasts
 
+### Sending broadcast by ADB
+
+http://developer.android.com/intl/zh-tw/tools/help/shell.html#am
+
+`[-a <ACTION>]`
+`[-d <DATA_URI>]`
+`[-t <MIME_TYPE>] `
+`[-c <CATEGORY> [-c <CATEGORY>] ...] `
+`[-e|--es <EXTRA_KEY> <EXTRA_STRING_VALUE> ...] `
+`[--ez <EXTRA_KEY> <EXTRA_BOOLEAN_VALUE> ...] `
+`[-e|--ei <EXTRA_KEY> <EXTRA_INT_VALUE> ...] `
+`[-n <COMPONENT>]`
+`[-f <FLAGS>] [<URI>]`
+
+    $ adb shell am broadcast -a android.intent.action.BOOT_COMPLETED
+
+    $ adb shell am broadcast -a com.example.CUSTOM_INTENT --es TestString "this is test string" --ez TestBoolean true --ei TestInt 100
+
+### Sending broadcast by JAVA
+
 There are two major classes of broadcasts that can be received:
 
 **Normal broadcasts** (sent with Context.sendBroadcast) are completely asynchronous. All receivers of the broadcast are run in an undefined order, often at the same time. This is more efficient, but means that receivers cannot use the result or abort APIs included here.
 
 **Ordered broadcasts** (sent with Context.sendOrderedBroadcast) are delivered to one receiver at a time. As each receiver executes in turn, it can propagate a result to the next receiver, or it can completely abort the broadcast so that it won't be passed to other receivers. The order receivers run in can be controlled with the android:priority attribute of the matching intent-filter; receivers with the same priority will be run in an arbitrary order.
+
+### Normal broadcasts
+
+```java
+public void broadcastIntent(View view)
+{
+   Intent intent = new Intent();
+   intent.setAction("com.example.CUSTOM_INTENT");
+   sendBroadcast(intent);
+}
+```
+
+### Ordered broadcasts
