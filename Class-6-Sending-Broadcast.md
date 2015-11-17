@@ -20,13 +20,14 @@ http://developer.android.com/intl/zh-tw/tools/help/shell.html#am
 
     $ adb shell am broadcast -a com.example.CUSTOM_INTENT --es TestString "this is test string" --ez TestBoolean true --ei TestInt 100
 
+
 ### Sending broadcast by JAVA
 
 There are two major classes of broadcasts that can be received:
 
 **Normal broadcasts** (sent with Context.sendBroadcast) are completely asynchronous. All receivers of the broadcast are run in an undefined order, often at the same time. This is more efficient, but means that receivers cannot use the result or abort APIs included here.
 
-**Ordered broadcasts** (sent with Context.sendOrderedBroadcast) are delivered to one receiver at a time. As each receiver executes in turn, it can propagate a result to the next receiver, or it can completely abort the broadcast so that it won't be passed to other receivers. The order receivers run in can be controlled with the android:priority attribute of the matching intent-filter; receivers with the same priority will be run in an arbitrary order.
+**Ordered broadcasts** (sent with Context.sendOrderedBroadcast) are delivered to one receiver at a time. As each receiver executes in turn, it can propagate a result to the next receiver, or it can completely abort the broadcast so that it won't be passed to other receivers. The order receivers run in can be controlled with the **android:priority** attribute of the matching intent-filter; receivers with the same priority will be run in an arbitrary order.
 
 ### Normal broadcasts
 
@@ -40,3 +41,45 @@ public void broadcastIntent(View view)
 ```
 
 ### Ordered broadcasts
+
+#### Sending broadcast and receive data back from the broadcast
+
+```
+public abstract void sendOrderedBroadcast (Intent intent, String receiverPermission, BroadcastReceiver resultReceiver, Handler scheduler, int initialCode, String initialData, Bundle initialExtras)
+```
+
+```java
+public class DemoOrderedBroadcast extends Activity {
+    private static String SOMETHING_HAPPENED = "com.example.somethinghappened";
+    private static String EXTRA_INTEGER = "extra integer";
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.main);
+
+        IntentFilter filter = new IntentFilter(SOMETHING_HAPPENED);
+
+        registerReceiver(new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                Bundle results = getResultExtras(true);
+                results.putInt(EXTRA_INTEGER, 100);
+                Log.d("DemoOrderedBroadcast",
+                        "In Initial Receiver: Put 'extra integer' = 100");
+            }
+        }, filter);
+
+        Intent intent = new Intent(SOMETHING_HAPPENED);
+        sendOrderedBroadcast(intent, null, new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                Bundle results = getResultExtras(true);
+                Log.d("DemoOrderedBroadcast",
+                        "In Result Receiver: Got 'extra integer' = "
+                                + results.getInt(EXTRA_INTEGER, -1));
+            }
+        }, null, Activity.RESULT_OK, null, null);
+    }
+}
+```
