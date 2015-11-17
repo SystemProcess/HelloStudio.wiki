@@ -26,7 +26,7 @@ http://developer.android.com/intl/zh-tw/reference/android/content/Intent.html
 * ACTION_POWER_DISCONNECTED
 * ACTION_SHUTDOWN
 
-## BroadcastReceiver Registration
+## Implementing BroadcastReceiver
 
 You can either dynamically register an instance of this class with Context.registerReceiver() or statically publish an implementation through the <receiver> tag in your AndroidManifest.xml.
 
@@ -80,7 +80,7 @@ public class ReceiverActivity extends AppCompatActivity {
 }
 ```
 
-### AndroidManifest BroadcastReceiver Registration
+### Static BroadcastReceiver Registration
 
 在 AndroidManifest 中宣告, 這樣即使程式從未執行過也能收到
 
@@ -118,7 +118,7 @@ public class MyReceiver extends BroadcastReceiver {
 
 #### Restrictions for defining broadcast receiver
 
-As of Android 3.1 the Android system excludes all receiver from receiving intents by default if the corresponding application has never been started by the user or if the user explicitly stopped the application via the Android menu (in Manage → Application).
+As of **Android 3.1** the Android system excludes all receiver from receiving intents by default if the corresponding application has never been started by the user or if the user explicitly stopped the application via the Android menu (in Manage → Application).
 
 This is an additional security feature as the user can be sure that only the applications he started will receive broadcast intents.
 
@@ -127,7 +127,7 @@ This is an additional security feature as the user can be sure that only the app
     Only one start is required without a forced stop by the user.
 
 
-#### Application Not Responding (ANR)
+#### Avoiding Application Not Responding (ANR)
 
 Activity, Service, Receiver 預設都是使用 main UI thread, 因此在 Receiver callback 中長時間運作都會發生 ANR
 另外請記住, Android 所有的 UI 操作都必須要在 main UI thread 中完成
@@ -147,3 +147,11 @@ This method is called when the BroadcastReceiver is receiving an Intent broadcas
         }
     }
 ```
+
+## Sending Broadcasts
+
+There are two major classes of broadcasts that can be received:
+
+**Normal broadcasts** (sent with Context.sendBroadcast) are completely asynchronous. All receivers of the broadcast are run in an undefined order, often at the same time. This is more efficient, but means that receivers cannot use the result or abort APIs included here.
+
+**Ordered broadcasts** (sent with Context.sendOrderedBroadcast) are delivered to one receiver at a time. As each receiver executes in turn, it can propagate a result to the next receiver, or it can completely abort the broadcast so that it won't be passed to other receivers. The order receivers run in can be controlled with the android:priority attribute of the matching intent-filter; receivers with the same priority will be run in an arbitrary order.
