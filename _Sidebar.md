@@ -18,10 +18,10 @@
    * [BroadcastReceiver](Class 6 BroadcastReceiver)
    * [Sending Broadcast](Class 6 Sending Broadcast)
    * [LocalBroadcastManager](Class 6 LocalBroadcastManager)
-* Tips
-   * [快捷鍵及效果展示](Keymap)
-   * [Build Apk設定](Build APK Setting)
-* Git 設定
-   * [更新.gitignore](Update .gitignore)
-   * [Github 交作業](Git Handing Homework)
+* Additional 1 (Tips)
+   * [快捷鍵及效果展示](Additional 1 Keymap)
+   * [Build Apk設定](Additional 1 Build APK Setting)
+* Additional 2 (Git Configuration)
+   * [更新.gitignore](Additional 2 Update .gitignore)
+   * [Github 交作業](Additional 2 Git Handing Homework)
 * [參考文獻](Reference Materials)
