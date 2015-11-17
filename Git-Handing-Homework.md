@@ -39,6 +39,11 @@ git checkout -b hw3 remotes/upstream/class3
 ```
 
 4.更新自己的github repo
+-u: push and set-upstream
+```
+git push -u origin hw3
+```
+or
 ```
 git push origin hw3
 git branch --set-upstream-to=origin/hw3
