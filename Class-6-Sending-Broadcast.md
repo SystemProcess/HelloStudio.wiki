@@ -101,39 +101,3 @@ The value must be an integer, such as "100". Higher numbers have a higher priori
 3. 同级别接收是先后是随机的，如果先接收到的把广播截断了，同级别的例外的接收者是无法收到该广播的。（ abortBroadcast() ）
 4. 能截断广播的继续传播，高级别的广播收到该广播后，可以决定把该钟广播是否截断掉。
 5. 实验现象，在这个方法发来的广播中，代码注册方式中，收到广播先后次序为：注明优先级的、代码注册的、没有优先级的；如果都没有优先级，代码注册收到为最先。
-
-
-## [LocalBroadcastManager](http://developer.android.com/intl/zh-tw/reference/android/support/v4/content/LocalBroadcastManager.html)
-
-Helper to register for and send broadcasts of Intents to local objects **within your process**. This is has a number of advantages over sending global broadcasts with sendBroadcast(Intent):
-
-* You know that the data you are broadcasting won't leave your app, so don't need to worry about leaking private data.
-* It is not possible for other applications to send these broadcasts to your app, so you don't need to worry about having security holes they can exploit.
-* It is more efficient than sending a global broadcast through the system.
-
-### Sending a Local Broadcast
-
-```java
-    Intent intent = new Intent("speedExceeded");
-    LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
-}
-```
-
-### Listening for a Local Broadcast
-
-```java
-@Override
-public void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
- 
-    LocalBroadcastManager.getInstance(this).registerReceiver(
-            mMessageReceiver, new IntentFilter("speedExceeded"));
-}
-
-private BroadcastReceiver mMessageReceiver = new BroadcastReceiver() {
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        // react to local broadcast message
-    }
-};
-```
