@@ -1,4 +1,4 @@
-## BroadcastReceiver
+## Receiver
 
 http://developer.android.com/intl/zh-tw/reference/android/content/BroadcastReceiver.html
 
@@ -40,6 +40,40 @@ public class ReceiverActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         unregisterReceiver(receiver);
+    }
+}
+```
+
+### AndroidManifest BroadcastReceiver Registration
+
+#### AndroidManifest.xml
+```xml
+        <receiver
+            android:name=".MyReceiver"
+            android:enabled="true"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.media.VOLUME_CHANGED_ACTION">
+                </action>
+            </intent-filter>
+        </receiver>
+```
+#### MyReceiver.java
+```java
+package com.asus.amax.helloeaway;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.widget.Toast;
+
+public class MyReceiver extends BroadcastReceiver {
+    public MyReceiver() {
+    }
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Toast.makeText(context, "MyReceiver.onReceive", Toast.LENGTH_SHORT).show();
     }
 }
 ```
