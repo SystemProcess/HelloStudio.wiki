@@ -63,3 +63,11 @@ public class ResourceActivity extends AppCompatActivity {
     }
 ```
 
+### activity_main.xml
+```xml
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="clickClass5"
+        android:text="Class5 Resource" />
+```
