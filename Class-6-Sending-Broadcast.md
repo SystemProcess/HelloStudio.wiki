@@ -4,15 +4,17 @@
 
 http://developer.android.com/intl/zh-tw/tools/help/shell.html#am
 
-`[-a <ACTION>]`
-`[-d <DATA_URI>]`
-`[-t <MIME_TYPE>] `
-`[-c <CATEGORY> [-c <CATEGORY>] ...] `
-`[-e|--es <EXTRA_KEY> <EXTRA_STRING_VALUE> ...] `
-`[--ez <EXTRA_KEY> <EXTRA_BOOLEAN_VALUE> ...] `
-`[-e|--ei <EXTRA_KEY> <EXTRA_INT_VALUE> ...] `
-`[-n <COMPONENT>]`
-`[-f <FLAGS>] [<URI>]`
+```
+[-a <ACTION>]
+[-d <DATA_URI>]
+[-t <MIME_TYPE>] 
+[-c <CATEGORY> [-c <CATEGORY>] ...] 
+[-e|--es <EXTRA_KEY> <EXTRA_STRING_VALUE> ...] 
+[--ez <EXTRA_KEY> <EXTRA_BOOLEAN_VALUE> ...] 
+[-e|--ei <EXTRA_KEY> <EXTRA_INT_VALUE> ...] 
+[-n <COMPONENT>]
+[-f <FLAGS>] [<URI>]
+```
 
     $ adb shell am broadcast -a android.intent.action.BOOT_COMPLETED
 
