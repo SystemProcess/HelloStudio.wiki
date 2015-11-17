@@ -13,6 +13,7 @@
    * [Intent](Class 3 Intent)
 * Class 4 (Activity)
    * [Activity Life Cycle](Class 4 Activity Life Cycle)
+   * [Activity & Intent](Class 4 Activity & Intent)
 * Class 5 (Receiver)
    * [Receiver](Class 5 Receiver)
 * Tips
