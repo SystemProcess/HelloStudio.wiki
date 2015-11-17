@@ -1,6 +1,6 @@
 # 更新.gitignore
 
-> Author: [Rammus Xu](https://github.com/uunchpgney)
+> Author: [Rammus Xu](https://github.com/RammusXu)
 
 > http://stackoverflow.com/questions/16736856/what-should-be-in-my-gitignore-for-an-android-studio-project
 
