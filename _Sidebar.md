@@ -15,7 +15,7 @@
    * [Activity Life Cycle](Class 4 Activity Life Cycle)
    * [Activity & Intent](Class 4 Activity & Intent)
 * Class 5 (Receiver)
-   * [Implementing BroadcastReceiver](Class 5 Implementing BroadcastReceiver)
+   * [BroadcastReceiver](Class 5 BroadcastReceiver)
    * [Sending Broadcast](Class 5 Sending Broadcast)
 * Tips
    * [快捷鍵及效果展示](Keymap)
