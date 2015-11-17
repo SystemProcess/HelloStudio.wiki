@@ -32,10 +32,6 @@ A receiver can be statically registered via the **AndroidManifest.xml** file.
 
 Alternatively to this static registration, you can also register a receiver dynamically via the **Context.registerReceiver()** method.
 
-### Life cycle of a broadcast receiver
-
-After the **onReceive()** of the receiver class has finished, the Android system is allowed to recycle the receiver.
-
 ### Dynamic BroadcastReceiver Registration
 
 下面例子在 Activity 中動態註冊 BroadcastReceiver 來接收音量改變事件 android.media.VOLUME_CHANGED_ACTION, 這樣只有在需要 BroadcastReceiver 時才有作用, 可以減少系統負擔
