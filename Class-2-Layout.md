@@ -1,4 +1,4 @@
-> Author: [George Liao](https://github.com/GeorgeLiao1203), [Rammus Xu](https://github.com/uunchpgney)
+> Author: [George Liao](https://github.com/GeorgeLiao1203), [Rammus Xu](https://github.com/RammusXu)
 
 # UI Design - Linear(Relative/Frame) Layout / AppWidget / ActionBar
 
