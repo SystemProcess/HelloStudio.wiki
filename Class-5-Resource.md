@@ -24,7 +24,6 @@ public class ResourceActivity extends AppCompatActivity {
     }
 }
 ```
-
 ### activity_resource.xml
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -32,7 +31,8 @@ public class ResourceActivity extends AppCompatActivity {
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.system_process.hellostudio.layout.ResourceActivity">
+    tools:context="com.system_process.hellostudio.layout.ResourceActivity"
+    android:orientation="vertical">
 
     <TextView
         android:id="@+id/aty_resource_tv1"
