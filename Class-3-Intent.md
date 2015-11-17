@@ -56,3 +56,11 @@ if (sendIntent.resolveActivity(getPackageManager()) != null) {
     startActivity(sendIntent);
 }
 ```
+
+### Sending a Start Activity Intent by ADB
+
+http://developer.android.com/intl/zh-tw/tools/help/shell.html#am
+
+```
+adb shell am start -a android.intent.action.SENDTO -d sms:CCXXXXXXXXXX --es sms_body "Hi There" --ez exit_on_sent true
+```
