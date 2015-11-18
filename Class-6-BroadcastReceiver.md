@@ -147,3 +147,19 @@ This method is called when the BroadcastReceiver is receiving an Intent broadcas
     }
 ```
 
+### Receiver Lifecycle
+
+A BroadcastReceiver object is only valid for the duration of the call to **onReceive()**. Once your code returns from this function, the system considers the object to be finished and no longer active.
+
+This has important repercussions to what you can do in an onReceive() implementation: **anything that requires asynchronous operation is not available**, because you will need to return from the function to handle the asynchronous operation, but at that point the BroadcastReceiver is no longer active and thus the system is free to kill its process before the asynchronous operation completes.
+
+In particular, you may not show a dialog or bind to a service from within a BroadcastReceiver. For the former, you should instead use the NotificationManager API. For the latter, you can use **Context.startService()** to send a command to the service.
+
+### Process Lifecycle
+
+A process that is currently executing a BroadcastReceiver (that is, currently running the code in its **onReceive()** method) is considered to be a **foreground process** and will be kept running by the system except under cases of extreme memory pressure.
+
+Once you return from **onReceive()**, the BroadcastReceiver is no longer active, and its hosting process is only as important as any other application components that are running in it. 
+
+This means that for longer-running operations you will often use a **Service** in conjunction with a BroadcastReceiver to keep the containing process active for the entire time of your operation.
+
