@@ -87,7 +87,7 @@ public class ReceiverActivity extends AppCompatActivity {
 #### AndroidManifest.xml
 ```xml
         <receiver
-            android:name=".MyReceiver"
+            android:name=".HelloReceiver"
             android:enabled="true"
             android:exported="true" >
             <intent-filter>
@@ -96,7 +96,7 @@ public class ReceiverActivity extends AppCompatActivity {
             </intent-filter>
         </receiver>
 ```
-#### MyReceiver.java
+#### HelloReceiver.java
 ```java
 package com.asus.amax.helloeaway;
 
@@ -105,13 +105,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.Toast;
 
-public class MyReceiver extends BroadcastReceiver {
-    public MyReceiver() {
+public class HelloReceiver extends BroadcastReceiver {
+    public HelloReceiver () {
     }
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        Toast.makeText(context, "MyReceiver.onReceive", Toast.LENGTH_SHORT).show();
+        Toast.makeText(context, "HelloReceiver.onReceive", Toast.LENGTH_SHORT).show();
     }
 }
 ```
