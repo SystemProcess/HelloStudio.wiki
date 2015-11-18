@@ -135,6 +135,7 @@ public abstract void [onReceive](http://developer.android.com/reference/android/
 
 This method is called when the BroadcastReceiver is receiving an Intent broadcast. During this time you can use the other methods on BroadcastReceiver to view/modify the current result values. **This method is always called within the main thread of its process**, unless you explicitly asked for it to be scheduled on a different thread using registerReceiver(BroadcastReceiver, IntentFilter, String, android.os.Handler). When it runs on the main thread you should never perform long-running operations in it (there is a timeout of **10 seconds** that the system allows before considering the receiver to be blocked and a candidate to be killed). You cannot launch a popup dialog in your implementation of onReceive().
 
+ANR example
 ```java
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -144,6 +145,30 @@ This method is called when the BroadcastReceiver is receiving an Intent broadcas
             Thread.sleep(60*1000);
         } catch (InterruptedException e) {
         }
+    }
+```
+
+Create a thread to avoid ANR, but usually you should use a Service instead.
+```java
+    @Override
+    public void onReceive(final Context context, Intent intent) {
+        Toast.makeText(context, "HelloReceiver.onReceive()", Toast.LENGTH_SHORT).show();
+
+        // Create thread to avoid ANR
+        Thread thread = new Thread() {
+            @Override
+            public void run() {
+                try {
+                    int i = 0;
+                    while (true) {
+                        Log.d("HelloReceiver", "second: " + i++);
+                        sleep(1000);
+                    }
+                } catch (InterruptedException e) {
+                }
+            }
+        };
+        thread.start();
     }
 ```
 
@@ -162,4 +187,3 @@ A process that is currently executing a BroadcastReceiver (that is, currently ru
 Once you return from **onReceive()**, the BroadcastReceiver is no longer active, and its hosting process is only as important as any other application components that are running in it. 
 
 This means that for longer-running operations you will often use a **Service** in conjunction with a BroadcastReceiver to keep the containing process active for the entire time of your operation.
-
