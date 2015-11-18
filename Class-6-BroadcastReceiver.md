@@ -129,13 +129,13 @@ This is an additional security feature as the user can be sure that only the app
 
 #### Avoiding Application Not Responding (ANR)
 
-Activity, Service, Receiver 預設都是使用 main UI thread, 因此在 Receiver callback 中長時間運作都會發生 ANR, 另外請記住, Android 所有的 UI 操作都必須要在 main UI thread 中完成
+Activity, Service, Receiver 預設都是使用 main UI thread, 因此在 Receiver callback 中長時間運作都會發生 ANR
 
 public abstract void [onReceive](http://developer.android.com/reference/android/content/BroadcastReceiver.html#onReceive(android.content.Context, android.content.Intent))(Context context, Intent intent)
 
 This method is called when the BroadcastReceiver is receiving an Intent broadcast. During this time you can use the other methods on BroadcastReceiver to view/modify the current result values. **This method is always called within the main thread of its process**, unless you explicitly asked for it to be scheduled on a different thread using registerReceiver(BroadcastReceiver, IntentFilter, String, android.os.Handler). When it runs on the main thread you should never perform long-running operations in it (there is a timeout of **10 seconds** that the system allows before considering the receiver to be blocked and a candidate to be killed). You cannot launch a popup dialog in your implementation of onReceive().
 
-ANR example
+#### ANR in Receiver.onReceive()
 ```java
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -148,7 +148,7 @@ ANR example
     }
 ```
 
-Create a thread to avoid ANR, but usually you should use a Service instead.
+#### Create a thread to avoid ANR, but usually you should use a Service instead.
 ```java
     @Override
     public void onReceive(final Context context, Intent intent) {
@@ -171,6 +171,8 @@ Create a thread to avoid ANR, but usually you should use a Service instead.
         thread.start();
     }
 ```
+
+#### Android 所有的 UI 操作都必須要在 main UI thread 中完成
 
 ### Receiver Lifecycle
 
