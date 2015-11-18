@@ -101,3 +101,9 @@ The value must be an integer, such as "100". Higher numbers have a higher priori
 3. 同级别接收是先后是随机的，如果先接收到的把广播截断了，同级别的例外的接收者是无法收到该广播的。（ abortBroadcast() ）
 4. 能截断广播的继续传播，高级别的广播收到该广播后，可以决定把该钟广播是否截断掉。
 5. 实验现象，在这个方法发来的广播中，代码注册方式中，收到广播先后次序为：注明优先级的、代码注册的、没有优先级的；如果都没有优先级，代码注册收到为最先。
+
+##### Getting Your SMS Apps Ready for KitKat
+
+http://android-developers.blogspot.co.uk/2013/10/getting-your-sms-apps-ready-for-kitkat.html
+
+beginning with Android 4.4—any attempt by your app to abort the SMS_RECEIVED_ACTION broadcast will be ignored so all apps interested have the chance to receive it.
