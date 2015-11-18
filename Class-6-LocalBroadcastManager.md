@@ -11,7 +11,6 @@ Helper to register for and send broadcasts of Intents to local objects **within 
 ```java
     Intent intent = new Intent("speedExceeded");
     LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
-}
 ```
 
 ### Listening for a Local Broadcast
