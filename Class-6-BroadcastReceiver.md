@@ -27,8 +27,9 @@ http://developer.android.com/intl/zh-tw/reference/android/content/Intent.html
 * ACTION_SHUTDOWN
 
 **More**
-
-> <Android-Sdk>\platforms\<android-23>\data\broadcast_actions.txt
+```
+<Android-Sdk>\platforms\<android-23>\data\broadcast_actions.txt
+```
 
 ## Implementing BroadcastReceiver
 
