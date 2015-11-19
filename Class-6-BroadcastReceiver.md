@@ -189,3 +189,6 @@ A process that is currently executing a BroadcastReceiver (that is, currently ru
 Once you return from **onReceive()**, the BroadcastReceiver is no longer active, and its hosting process is only as important as any other application components that are running in it. 
 
 This means that for longer-running operations you will often use a **Service** in conjunction with a BroadcastReceiver to keep the containing process active for the entire time of your operation.
+
+
+## Next: [Sending Broadcast](https://github.com/SystemProcess/HelloStudio/wiki/Class%206%20Sending%20Broadcast)
