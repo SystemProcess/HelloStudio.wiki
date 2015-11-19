@@ -104,3 +104,6 @@ The value must be an integer, such as "100". Higher numbers have a higher priori
 
 http://android-developers.blogspot.co.uk/2013/10/getting-your-sms-apps-ready-for-kitkat.html
 Beginning with Android 4.4 — any attempt by your app to abort the SMS_RECEIVED_ACTION broadcast will be ignored so all apps interested have the chance to receive it.
+
+
+## Next: [LocalBroadcastManager](https://github.com/SystemProcess/HelloStudio/wiki/Class%206%20LocalBroadcastManager)
