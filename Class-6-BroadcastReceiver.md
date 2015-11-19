@@ -187,7 +187,7 @@ This has important repercussions to what you can do in an onReceive() implementa
 
 In particular, you may not show a dialog or bind to a service from within a BroadcastReceiver. For the former, you should instead use the NotificationManager API. For the latter, you can use **Context.startService()** to send a command to the service.
 
-### Process Lifecycle
+### [Process Lifecycle](http://developer.android.com/intl/zh-tw/guide/topics/processes/process-lifecycle.html)
 
 A process that is currently executing a BroadcastReceiver (that is, currently running the code in its **onReceive()** method) is considered to be a **foreground process** and will be kept running by the system except under cases of extreme memory pressure.
 
