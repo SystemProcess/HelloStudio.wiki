@@ -26,6 +26,10 @@ http://developer.android.com/intl/zh-tw/reference/android/content/Intent.html
 * ACTION_POWER_DISCONNECTED
 * ACTION_SHUTDOWN
 
+**More**
+
+<Android-Sdk>\platforms\<android-23>\data\broadcast_actions.txt
+
 ## Implementing BroadcastReceiver
 
 You can either dynamically register an instance of this class with Context.registerReceiver() or statically publish an implementation through the <receiver> tag in your AndroidManifest.xml.
