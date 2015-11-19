@@ -14,7 +14,7 @@
    * [Activity Life Cycle](Class 4 Activity Life Cycle)
    * [Activity & Intent](Class 4 Activity & Intent)
 * [Class 5 (Resource)](Class 5 Resource)
-* Class 6 (Receiver)
+* [Class 6 (Receiver)](Class 6 BroadcastReceiver)
    * [BroadcastReceiver](Class 6 BroadcastReceiver)
    * [Sending Broadcast](Class 6 Sending Broadcast)
    * [LocalBroadcastManager](Class 6 LocalBroadcastManager)
