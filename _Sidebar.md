@@ -23,6 +23,7 @@
    * [Service](Class 8 Service)
 * Additional 1 (Tips)
    * [快捷鍵及效果展示](Additional 1 Keymap)
+   * [模擬器Keyboard Commands](Additional 1 Emulator Keyboard Commands)
    * [Build Apk設定](Additional 1 Build APK Setting)
 * Additional 2 (Git Configuration)
    * [更新.gitignore](Additional 2 Update .gitignore)
