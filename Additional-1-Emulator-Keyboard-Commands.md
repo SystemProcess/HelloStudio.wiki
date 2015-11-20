@@ -1,4 +1,4 @@
-http://developer.android.com/intl/zh-tw/tools/help/emulator.html
+> ref: http://developer.android.com/intl/zh-tw/tools/help/emulator.html
 
 Emulated Device Key|Keyboard Key
 ---|---
