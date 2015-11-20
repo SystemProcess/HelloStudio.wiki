@@ -27,3 +27,9 @@ https://kesenhoo.gitbooks.io/android-training-course-in-chinese/content/basics/f
 //Toast.LENGTH_LONG表示顯示時間較長，Toast.LENGTH_SHORT則表示顯示時間較短
 Toast.makeText(view.getContext(), "這是一個Toast......",Toast.LENGTH_LONG).show();
 ```
+
+```java
+    public void clickClass6(View view){
+        startActivity(new Intent(MainActivity.this, ReceiverActivity.class));
+    }
+```
