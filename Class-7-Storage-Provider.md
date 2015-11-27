@@ -77,10 +77,11 @@ Create **menu/cloud.xml**
 ```
 
 Import **res/raw/...**
+
 Download: https://www.dropbox.com/s/4li874g8ij9y3qn/raw.zip?dl=0
 
 ## 今日課程重點
-Create *MyCloudActivity *
+Create **MyCloudActivity**
 ```java
 package com.system_process.hellostudio.storage;
 
@@ -228,6 +229,7 @@ public class MyCloudFragment extends Fragment {
 }
 ```
 
+Create **MyCloudProvider**
 ```java
 /*
  * Copyright (C) 2013 The Android Open Source Project
