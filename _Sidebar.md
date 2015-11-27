@@ -19,6 +19,8 @@
    * [Sending Broadcast](Class 6 Sending Broadcast)
    * [LocalBroadcastManager](Class 6 LocalBroadcastManager)
 * Class 7 (Provider & Database)
+   * [Storage Client](Class 7 Storage Client)
+   * [Storage Provider](Class 7 Storage Provider)
 * Class 8 (Service)
    * [Service](Class 8 Service)
 * Additional 1 (Tips)
