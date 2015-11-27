@@ -18,7 +18,7 @@
 ```
 
 ## Right Click on projects -> New -> Activity -> Empty Activity
-Create **StorageActivity**
+Create **MyClientActivity**
 ```java
     public static final String FRAGTAG = "StorageClientFragment";
 
@@ -28,7 +28,7 @@ Create **StorageActivity**
         setContentView(R.layout.activity_storage);
         if (getSupportFragmentManager().findFragmentByTag(FRAGTAG) == null) {
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-            StorageClientFragment fragment = new StorageClientFragment();
+            StorageClientFragment fragment = new MyClientFragment();
             transaction.add(fragment, FRAGTAG);
             transaction.commit();
         }
@@ -40,7 +40,7 @@ Create **StorageActivity**
         return true;
     }
 ```
-**activity_storage.xml**
+**activity_my_client.xml**
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -51,20 +51,21 @@ Create **StorageActivity**
     android:paddingLeft="@dimen/activity_horizontal_margin"
     android:paddingRight="@dimen/activity_horizontal_margin"
     android:paddingTop="@dimen/activity_vertical_margin"
-    tools:context="com.system_process.hellostudio.storage.StorageActivity">
+    tools:context="com.system_process.hellostudio.storage.MyClientActivity">
 
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textAppearance="?android:attr/textAppearanceSmall"
-        android:id="@+id/aty_storage_tv"
+        android:id="@+id/aty_my_client_tv"
         android:layout_gravity="left|top" />
 </FrameLayout>
+
 ```
 
 ## 今日課程的重點
-Create **StorageClientFragment**
+Create **MyClientFragment**
 ```java
 /*
 * Copyright (C) 2012 The Android Open Source Project
@@ -109,7 +110,7 @@ import com.asus.amax.hellostudio.R;
 import java.io.FileDescriptor;
 import java.io.IOException;
 
-public class StorageClientFragment extends Fragment {
+public class MyClientFragmentextends Fragment {
 
     // A request code's purpose is to match the result of a "startActivityForResult" with
     // the type of the original request.  Choose any value.
