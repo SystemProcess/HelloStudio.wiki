@@ -1,5 +1,6 @@
 > Author: [Rammus Xu](https://github.com/RammusXu)
 
+## 修改MainActivity, 加入今天課程的進入點
 **activity_main.xml**
 ```xml
     <Button
@@ -16,6 +17,53 @@
     }
 ```
 
+## Right Click on projects -> New -> Activity -> Empty Activity
+Create **StorageActivity**
+```java
+    public static final String FRAGTAG = "StorageClientFragment";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_storage);
+        if (getSupportFragmentManager().findFragmentByTag(FRAGTAG) == null) {
+            FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
+            StorageClientFragment fragment = new StorageClientFragment();
+            transaction.add(fragment, FRAGTAG);
+            transaction.commit();
+        }
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main, menu);
+        return true;
+    }
+```
+**activity_storage.xml**
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    tools:context="com.system_process.hellostudio.storage.StorageActivity">
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="?android:attr/textAppearanceSmall"
+        android:id="@+id/aty_storage_tv"
+        android:layout_gravity="left|top" />
+</FrameLayout>
+```
+
+## 今日課程的重點
 Create **StorageClientFragment**
 ```java
 /*
@@ -33,6 +81,8 @@ Create **StorageClientFragment**
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+
+package com.system_process.hellostudio.storage;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -52,6 +102,7 @@ import android.util.Log;
 import android.view.MenuItem;
 import android.view.Window;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import com.asus.amax.hellostudio.R;
 
@@ -65,11 +116,13 @@ public class StorageClientFragment extends Fragment {
     private static final int READ_REQUEST_CODE = 1337;
 
     public static final String TAG = "StorageClientFragment";
+    private static TextView tv;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setHasOptionsMenu(true);
+        tv = (TextView) getActivity().findViewById(R.id.aty_storage_tv);
     }
 
     @Override
@@ -106,6 +159,7 @@ public class StorageClientFragment extends Fragment {
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent resultData) {
         Log.i(TAG, "Received an \"Activity Result\"");
+        tv.setText(tv.getText() + "Received an \"Activity Result\"");
         // BEGIN_INCLUDE (parse_open_document_response)
         // The ACTION_OPEN_DOCUMENT intent was sent with the request code READ_REQUEST_CODE.
         // If the request code seen here doesn't match, it's the response to some other intent,
@@ -119,6 +173,7 @@ public class StorageClientFragment extends Fragment {
             if (resultData != null) {
                 uri = resultData.getData();
                 Log.i(TAG, "Uri: " + uri.toString());
+                tv.setText(tv.getText() + "Uri: " + uri.toString());
                 showImage(uri);
             }
             // END_INCLUDE (parse_open_document_response)
@@ -159,7 +214,8 @@ public class StorageClientFragment extends Fragment {
             mUri = getArguments().getParcelable("AMAX-URI");
         }
 
-        /** Create a Bitmap from the URI for that image and return it.
+        /**
+         * Create a Bitmap from the URI for that image and return it.
          *
          * @param uri the Uri for the image to return.
          */
@@ -174,6 +230,7 @@ public class StorageClientFragment extends Fragment {
                 return image;
             } catch (Exception e) {
                 Log.e(TAG, "Failed to load image.", e);
+
                 return null;
             } finally {
                 try {
@@ -253,6 +310,7 @@ public class StorageClientFragment extends Fragment {
                     String displayName = cursor.getString(
                             cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
                     Log.i(TAG, "Display Name: " + displayName);
+                    tv.setText(tv.getText() + "Display Name: " + displayName);
 
                     int sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE);
                     // If the size is unknown, the value stored is null.  But since an int can't be
@@ -269,6 +327,7 @@ public class StorageClientFragment extends Fragment {
                         size = "Unknown";
                     }
                     Log.i(TAG, "Size: " + size);
+                    tv.setText(tv.getText() + "Size: " + size);
                 }
             } finally {
                 if (cursor != null) {
@@ -279,29 +338,15 @@ public class StorageClientFragment extends Fragment {
         }
     }
 }
+
 ```
 
-Create **StorageActivity**
+## 補充menu
+Create **../res/menu/main.xml**
 ```java
-public class StorageActivity extends AppCompatActivity {
-    public static final String FRAGTAG = "StorageClientFragment";
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_storage);
-        if (getSupportFragmentManager().findFragmentByTag(FRAGTAG) == null) {
-            FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-            StorageClientFragment fragment = new StorageClientFragment();
-            transaction.replace(R.id.aty_storage_frameLayout, fragment, FRAGTAG);
-            transaction.commit();
-        }
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.main, menu);
-        return true;
-    }
-}
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/sample_action"
+          android:showAsAction="always"
+          android:title="Show Me The Image" />
+</menu>
 ```
