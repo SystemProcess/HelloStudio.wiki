@@ -7,20 +7,20 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:onClick="clickClass7"
-        android:text="Class7 Storage" />
+        android:text="Class7 Client" />
 ```
 
 **MainActivity**
 ```java
     public void clickClass7(View view){
-        startActivity(new Intent(MainActivity.this, StorageActivity.class));
+        startActivity(new Intent(MainActivity.this, MyClientActivity.class));
     }
 ```
 
 ## Right Click on projects -> New -> Activity -> Empty Activity
 Create **MyClientActivity**
 ```java
-    public static final String FRAGTAG = "StorageClientFragment";
+    public static final String FRAGTAG = "MylientFragment";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
