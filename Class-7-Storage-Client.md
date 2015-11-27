@@ -123,7 +123,7 @@ public class MyClientFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setHasOptionsMenu(true);
-        tv = (TextView) getActivity().findViewById(R.id.aty_storage_tv);
+        tv = (TextView) getActivity().findViewById(R.id.aty_my_client_tv);
     }
 
     @Override
