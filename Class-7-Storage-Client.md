@@ -28,7 +28,7 @@ Create **MyClientActivity**
         setContentView(R.layout.activity_storage);
         if (getSupportFragmentManager().findFragmentByTag(FRAGTAG) == null) {
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-            StorageClientFragment fragment = new MyClientFragment();
+            MyClientActivity fragment = new MyClientFragment();
             transaction.add(fragment, FRAGTAG);
             transaction.commit();
         }
@@ -110,13 +110,13 @@ import com.asus.amax.hellostudio.R;
 import java.io.FileDescriptor;
 import java.io.IOException;
 
-public class MyClientFragmentextends Fragment {
+public class MyClientFragment extends Fragment {
 
     // A request code's purpose is to match the result of a "startActivityForResult" with
     // the type of the original request.  Choose any value.
     private static final int READ_REQUEST_CODE = 1337;
 
-    public static final String TAG = "StorageClientFragment";
+    public static final String TAG = "MyClientFragment";
     private static TextView tv;
 
     @Override
