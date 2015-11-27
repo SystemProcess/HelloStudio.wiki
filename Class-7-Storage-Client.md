@@ -342,7 +342,12 @@ public class MyClientFragment extends Fragment {
 
 ```
 
-## 補充menu
+## Right Click on projects -> New -> Android resource file:
+
+File name: main
+
+Directory name: menu
+
 Create **../res/menu/main.xml**
 ```java
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
