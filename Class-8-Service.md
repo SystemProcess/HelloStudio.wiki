@@ -6,26 +6,7 @@ Download: [Android Service and AIDL.pptx](https://github.com/SystemProcess/Hello
 
 ## Local Service
 
-MainActivity.java
-```java
-        Button main_btn_startservice = (Button) findViewById(R.id.button_startservice);
-        main_btn_startservice.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startService(new Intent(MainActivity.this, HelloService.class));
-            }
-        });
-
-        Button main_btn_stoptservice = (Button) findViewById(R.id.button_stopservice);
-        main_btn_stoptservice.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                stopService(new Intent(MainActivity.this, HelloService.class));
-            }
-        });
-```
-
-HelloService.java
+**HelloService.java**
 ```java
 package com.asus.amax.helloeaway;
 
@@ -59,4 +40,24 @@ public class HelloService extends Service {
         super.onDestroy();
     }
 }
+```
+
+
+**MainActivity.java**
+```java
+        Button main_btn_startservice = (Button) findViewById(R.id.button_startservice);
+        main_btn_startservice.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startService(new Intent(MainActivity.this, HelloService.class));
+            }
+        });
+
+        Button main_btn_stoptservice = (Button) findViewById(R.id.button_stopservice);
+        main_btn_stoptservice.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                stopService(new Intent(MainActivity.this, HelloService.class));
+            }
+        });
 ```
