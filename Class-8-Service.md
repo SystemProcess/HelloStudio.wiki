@@ -1,6 +1,7 @@
 
 Download: [Android Service and AIDL.pptx](https://github.com/SystemProcess/HelloStudio/files/39822/Android.Service.and.AIDL.pptx)
 
+Reference: http://developer.android.com/reference/android/app/Service.html
 
 # Service
 
