@@ -66,7 +66,8 @@ public class MyAidlService extends Service {
 
 ### AIDL Client
 
-Add following code to your MainActivity.java
+1. Create a new button named "Bind Service" with id "button_bindservice".
+2. Add following code to your MainActivity.java
 
 **MainActivity.java**
 ```java
