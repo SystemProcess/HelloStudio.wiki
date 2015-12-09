@@ -23,6 +23,7 @@
    * [Storage Provider](Class 7 Storage Provider)
 * Class 8 (Service)
    * [Service](Class 8 Service)
+   * [AIDL](Class 8 AIDL)
 * Additional 1 (Tips)
    * [快捷鍵及效果展示](Additional 1 Keymap)
    * [模擬器Keyboard Commands](Additional 1 Emulator Keyboard Commands)
